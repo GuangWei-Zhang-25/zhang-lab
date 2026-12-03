@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources | Zhang Lab</title>
-  <meta name="description" content="Quick links to VCU animal training, IACUC, RealSource ordering, lab safety plans and procedures, plus Zhang Lab research resources.">
+  <meta name="description" content="New lab member onboarding, VCU animal training, IACUC, RealSource ordering, lab safety plans and procedures, plus Zhang Lab research resources.">
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
@@ -61,15 +61,17 @@
     a.r:hover::before{background:var(--accent)}
 
     /* Frequently used links */
-    .quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+    .quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
     .quick-links a.r{display:flex;align-items:center;gap:12px;min-height:108px;padding:22px;border:2px solid var(--primary);border-radius:12px;background:var(--primary);color:var(--white);font-size:1.05rem;font-weight:600;line-height:1.4;transition:var(--transition)}
     .quick-links a.r::before{display:none}
     .quick-links a.r:nth-child(2){background:#edf4fc;color:var(--primary);border-color:#a8c3e6}
     .quick-links a.r:nth-child(3){background:#fff5d6;color:var(--primary-dark);border-color:var(--accent)}
+    .quick-links a.r:nth-child(4){background:var(--white);color:var(--primary);border-color:var(--border-medium)}
     .quick-links a.r:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,54,93,.15)}
     .quick-links a.r:focus-visible{outline:3px solid var(--primary-light);outline-offset:4px}
     .quick-links .link-icon{font-size:1.4rem;flex-shrink:0}
     .quick-links .external-icon{font-size:.8rem;margin-left:auto;flex-shrink:0}
+    @media(max-width:1000px){.quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){.quick-links{grid-template-columns:1fr;gap:10px}.quick-links a.r{min-height:76px;padding:18px}}
 
     .resource-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 24px}
@@ -155,7 +157,7 @@
     <h1>Resources</h1>
     <p>Frequently used links &amp; lab resources.</p>
     <input id="q" type="search" placeholder="Filter by name or keyword&hellip;" autocomplete="off" aria-label="Filter resources">
-    <span class="count" id="count" aria-live="polite">73 resources</span>
+    <span class="count" id="count" aria-live="polite">74 resources</span>
   </div>
 
 <section class="cat" id="frequently-used">
@@ -164,6 +166,7 @@
 <a class="r" href="https://acup.vcu.edu/news-and-updates/2026/jan-9-2026---adding-new-study-staff-to-your-iacuc-protocol/" target="_blank" rel="noopener" data-k="VCU animal care training onboarding study staff personnel protocol requirements"><i class="fas fa-graduation-cap link-icon" aria-hidden="true"></i><span>VCU Animal Training Page</span><i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a>
 <a class="r" href="https://acup.research.vcu.edu/" target="_blank" rel="noopener" data-k="VCU IACUC animal care protocol"><i class="fas fa-clipboard-check link-icon" aria-hidden="true"></i><span>IACUC</span><i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a>
 <a class="r" href="https://solutions.sciquest.com/apps/Router/SAMLAuth/VCU" target="_blank" rel="noopener" data-k="VCU RealSource purchasing ordering lab supplies equipment staff login"><i class="fas fa-cart-shopping link-icon" aria-hidden="true"></i><span>RealSource — Ordering</span><i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i></a>
+<a class="r" href="joining-the-lab.html" data-k="new lab members joining personnel onboarding wet lab animal training health registration AALAS vivarium tour IACUC protocol"><i class="fas fa-user-plus link-icon" aria-hidden="true"></i><span>Joining the Lab</span></a>
 </div>
 </section>
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joining the Lab | Zhang Lab</title>
+  <meta name="description" content="Animal-work onboarding for new Zhang Lab members: health registration, AALAS training, vivarium tours, and IACUC protocol approval at VCU.">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--primary:#1a365d;--primary-light:#2c5282;--primary-dark:#0f2744;--accent:#c9a227;--text:#1a202c;--secondary:#4a5568;--muted:#718096;--light:#f7fafc;--border:#e2e8f0;--white:#fff;--serif:'Crimson Text',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
+    a{color:var(--primary-light);text-underline-offset:3px}
+    a:hover{color:var(--primary-dark)}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    .navbar{position:fixed;width:100%;top:0;z-index:1000;background:rgba(255,255,255,.98);border-bottom:1px solid var(--border)}
+    .navbar .container{max-width:1200px;display:flex;justify-content:space-between;align-items:center;padding:1rem 24px}
+    .nav-brand a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
+    .nav-logo{font:700 1.4rem var(--serif);color:var(--primary)}
+    .nav-divider{width:1px;height:22px;background:#cbd5e0}
+    .nav-subtitle{font-size:.82rem;color:var(--muted)}
+    .nav-menu{display:flex;list-style:none;gap:1.4rem}
+    .nav-menu a{font-size:.88rem;font-weight:500;color:var(--secondary);text-decoration:none}
+    .nav-menu a:hover,.nav-menu a.active{color:var(--primary);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+    .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;border:0;background:transparent}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--primary)}
+    .hero{margin-top:66px;padding:38px 0 30px;background:var(--light);border-bottom:1px solid var(--border)}
+    .back-link{display:inline-block;font-size:.875rem;margin-bottom:20px}
+    .eyebrow{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--primary-light)}
+    h1{font:700 clamp(2.1rem,4vw,2.9rem)/1.2 var(--serif);color:var(--primary-dark);margin:7px 0 12px}
+    .intro{max-width:760px;color:var(--secondary);font-size:1.05rem}
+    .intro + .intro{margin-top:8px;font-size:1rem}
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:32px;padding-top:32px;padding-bottom:55px;align-items:start}
+    .sequence-note{padding:15px 18px;border-left:4px solid var(--accent);background:#fffbf1;margin-bottom:20px;color:var(--secondary)}
+    .step{border:1px solid var(--border);border-radius:12px;padding:25px 28px;margin-bottom:20px;scroll-margin-top:95px}
+    .step-label{font-size:.875rem;font-weight:600;color:var(--primary-light);margin-bottom:4px}
+    h2{font:700 1.65rem/1.25 var(--serif);color:var(--primary-dark);margin-bottom:8px}
+    .owner{font-size:.875rem;color:var(--secondary);padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+    .step p + p{margin-top:12px}
+    .step ul{padding-left:21px;margin:12px 0}
+    .step li + li{margin-top:10px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--primary);border-radius:7px;background:var(--primary);color:var(--white);font-size:.875rem;font-weight:600;text-decoration:none;line-height:1.5}
+    .button:hover{background:var(--primary-dark);color:var(--white)}
+    .button.secondary{background:var(--white);color:var(--primary);border-color:#cbd5e0}
+    .button.secondary:hover{background:var(--light)}
+    .access-note{font-size:.875rem;color:var(--secondary);margin-top:12px}
+    .approval{background:#edf4fc;border-left:4px solid var(--primary-light);padding:14px 16px;margin-top:16px}
+    .sidebar{position:sticky;top:95px;display:grid;gap:20px}
+    .side-panel{padding:22px;background:var(--light);border:1px solid var(--border);border-radius:10px}
+    .side-panel h2{font-size:1.3rem;margin-bottom:12px}
+    .step-nav{list-style:none;display:grid;gap:10px}
+    .step-nav a{font-size:.875rem;text-decoration:none}
+    .step-nav a:hover{text-decoration:underline}
+    .side-panel p,.side-panel li{font-size:.875rem;color:var(--secondary)}
+    .readiness{padding-left:18px}
+    .readiness li + li{margin-top:9px}
+    .side-panel p + p{margin-top:10px}
+    .source{font-size:.875rem;color:var(--secondary);margin-top:5px}
+    .footer{background:var(--primary-dark);color:rgba(255,255,255,.8);padding:2rem 0}
+    .footer-content{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .footer-brand{font:600 1.2rem var(--serif);color:var(--white)}
+    .footer-text{font-size:.875rem}
+    .footer-links{display:flex;gap:20px}
+    .footer-links a{font-size:.875rem;color:rgba(255,255,255,.8)}
+    @media(max-width:1050px){.nav-menu{position:fixed;left:-100%;top:62px;flex-direction:column;background:var(--white);width:100%;text-align:center;padding:2rem 0;gap:1.3rem;border-bottom:1px solid var(--border)}.nav-menu.active{left:0}.nav-toggle{display:flex}.nav-subtitle,.nav-divider{display:none}}
+    @media(max-width:800px){.content-layout{grid-template-columns:1fr;gap:4px}.sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar .side-panel:first-child{display:none}.footer-content{flex-direction:column;text-align:center}}
+    @media(max-width:520px){.container{padding:0 18px}.hero{padding-top:25px}.step{padding:20px}.sidebar{grid-template-columns:1fr}.actions{flex-direction:column}.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-brand"><a href="index.html"><span class="nav-logo">Zhang Lab</span><span class="nav-divider"></span><span class="nav-subtitle">Neuroscience at VCU</span></a></div>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html">Home</a></li><li><a href="publications.html">Publications</a></li><li><a href="team.html">Team</a></li><li><a href="tools.html">Tools</a></li><li><a href="resources.html" class="active">Resources</a></li><li><a href="funding.html">Funding</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="news.html">News</a></li><li><a href="activities.html">Activities</a></li><li><a href="contact.html">Join Us</a></li>
+    </ul>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container">
+    <a class="back-link" href="resources.html">Back to Resources</a>
+    <p class="eyebrow">New lab members · Animal-work onboarding</p>
+    <h1>Joining the lab</h1>
+    <p class="intro">Interested in learning the wet-lab side of our research? Complete these steps before you can be added to an animal-use protocol and receive animal-facility access.</p>
+    <p class="intro">This guide is for members who will work with animals, including volunteers. Review any steps you have already completed with the PI.</p>
+  </div>
+</header>
+<main class="container content-layout">
+  <div>
+    <p class="sequence-note"><strong>Steps 1 and 2 can be completed in either order.</strong> Finish both before scheduling your vivarium tours. Once Steps 1–3 are complete, the PI can submit your protocol amendment.</p>
+
+    <section class="step" id="health-registration" aria-labelledby="health-heading">
+      <p class="step-label">Step 1</p>
+      <h2 id="health-heading">Complete health registration</h2>
+      <p class="owner"><strong>Who:</strong> You, the PI/supervisor, and Occupational Health</p>
+      <p>Every animal handler, including volunteers, needs a completed health registration letter in REDCap, signed by a health service representative.</p>
+      <ul>
+        <li><strong>If you need a letter:</strong> ask the PI or supervisor to submit the ACUP Registration Form to start the process.</li>
+        <li><strong>If you already have a letter:</strong> confirm it covers the species you will work with on the protocol. A letter for mice also covers rats, and vice versa. For other species not listed, the PI must submit a new registration form so Occupational Health can update the letter.</li>
+        <li><strong>Watch for the registration email:</strong> let the PI know if it does not arrive. Follow the email’s instructions to arrange your health-screening appointment at Nelson Clinic and obtain the signed letter.</li>
+      </ul>
+      <div class="actions">
+        <a class="button" href="https://redcap.vcu.edu/surveys/?s=FYRLLWWPPP8TYPJE" target="_blank" rel="noopener">ACUP Registration Form · PI/supervisor</a>
+        <a class="button secondary" href="https://acup.vcu.edu/news-and-updates/2025/sept-26-2025---process-update---new-animal-handler-registration-form-process/" target="_blank" rel="noopener">Registration process instructions</a>
+      </div>
+      <p class="access-note">VCU sign-in may be required. A submitted form starts the process; this step is complete when the signed health registration letter is available.</p>
+    </section>
+
+    <section class="step" id="online-training" aria-labelledby="training-heading">
+      <p class="step-label">Step 2</p>
+      <h2 id="training-heading">Complete online animal-care training</h2>
+      <p class="owner"><strong>Who:</strong> You</p>
+      <p>Complete all applicable animal care and use modules in the AALAS Learning Library. Use VCU’s required-training list to identify the modules for your work, and check which ones you have already completed.</p>
+      <div class="actions">
+        <a class="button" href="https://sso.aalaslearninglibrary.org/Shibboleth.sso/Login?entityID=https%3A%2F%2Fshibboleth.vcu.edu%2Fidp%2Fshibboleth" target="_blank" rel="noopener">Open AALAS Learning Library</a>
+        <a class="button secondary" href="https://research.vcu.edu/media/office-of-research-and-innovation/secure/acup/iacuc/training.pdf" target="_blank" rel="noopener">Required training modules · PDF</a>
+      </div>
+      <p class="access-note">Use your VCU sign-in. If you are unsure which modules apply, check with the PI before scheduling a tour.</p>
+    </section>
+
+    <section class="step" id="vivarium-tour" aria-labelledby="tour-heading">
+      <p class="step-label">Step 3</p>
+      <h2 id="tour-heading">Complete the in-person vivarium tour</h2>
+      <p class="owner"><strong>Who:</strong> You and the vivarium tour staff</p>
+      <p>After completing health registration and online training, submit the New Researcher Vivarium Tour Request Form. Schedule and attend tours of <strong>every vivarium where you will work</strong>.</p>
+      <p>Submitting a request or booking an appointment does not complete this step; you must attend all required tours.</p>
+      <div class="actions">
+        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSddeOGfMDUabaa6_o1Vso7SvbFX_ps7Uo1R9vlDMblOC_eR6g/viewform" target="_blank" rel="noopener">Request a new researcher vivarium tour</a>
+      </div>
+      <p class="access-note">Google sign-in is required to access the request form.</p>
+    </section>
+
+    <section class="step" id="protocol-amendment" aria-labelledby="protocol-heading">
+      <p class="step-label">Step 4</p>
+      <h2 id="protocol-heading">Have the PI submit an IACUC amendment</h2>
+      <p class="owner"><strong>Who:</strong> PI submits; IACUC reviews and approves</p>
+      <p>Let the PI know when your signed health registration letter, applicable online training, and all required vivarium tours are complete. The PI can then submit an amendment to add you to the protocol.</p>
+      <p class="approval"><strong>Animal-facility access is granted only after the amendment is approved.</strong> Completing training or submitting the amendment does not grant access.</p>
+      <div class="actions"><a class="button secondary" href="https://acup.research.vcu.edu/" target="_blank" rel="noopener">VCU IACUC portal · PI</a></div>
+    </section>
+
+    <p class="source">Official instructions: <a href="https://acup.vcu.edu/news-and-updates/2026/jan-9-2026---adding-new-study-staff-to-your-iacuc-protocol/" target="_blank" rel="noopener">VCU ACUP — Adding new study staff to your IACUC protocol</a>. Sign in with your VCU account for the current requirements.</p>
+  </div>
+
+  <aside class="sidebar" aria-label="Onboarding overview">
+    <nav class="side-panel" aria-label="On this page">
+      <h2>The four steps</h2>
+      <ol class="step-nav"><li><a href="#health-registration">1. Health registration</a></li><li><a href="#online-training">2. Online training</a></li><li><a href="#vivarium-tour">3. Vivarium tours</a></li><li><a href="#protocol-amendment">4. Protocol amendment</a></li></ol>
+    </nav>
+    <section class="side-panel">
+      <h2>Ready for the amendment?</h2>
+      <ul class="readiness"><li>Signed health registration letter covering your species</li><li>All applicable AALAS modules completed</li><li>All required vivarium tours attended</li></ul>
+    </section>
+    <section class="side-panel">
+      <h2>Questions or missing email?</h2>
+      <p>Contact Dr. Guang-Wei Zhang if you need help starting registration, choosing training, or confirming your next step.</p>
+      <p><a href="mailto:guangwei.zhang@vcuhealth.org">Email the PI</a></p>
+    </section>
+  </aside>
+</main>
+<footer class="footer">
+  <div class="container footer-content"><div class="footer-brand">Zhang Lab</div><p class="footer-text">Guang-Wei Zhang Laboratory · Virginia Commonwealth University</p><div class="footer-links"><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('.nav-menu');
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('active', !expanded);
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('active');
+  }));
+</script>
+</body>
+</html>
