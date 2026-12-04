@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142f36"><title>Viral Injection Planner | Zhang Lab</title>
+<link rel="stylesheet" href="planner.css"></head><body>
+<header><div class="wrap top"><a href="../../tools.html" id="lab-link"><b>Zhang Lab</b><span> / </span>Research tools</a><a href="#methods">Coordinate guide</a></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Viral injection planner</h1></div><a class="button pale" href="#saved">Saved plans <span id="count">0</span></a></div>
+<div id="loading" role="status">Loading the annotated atlas…</div>
+<div id="workspace" hidden>
+<section class="workspace">
+<div class="atlas card">
+<div class="cardhead"><div><h2>Coronal section</h2><p id="slice-label">Qiu 2018 flat-skull plane</p></div><button id="snapshot">Save PNG</button></div>
+<div class="view"><canvas id="section" width="780" height="505" aria-label="Coronal brain atlas with draggable surface entry and target. Equivalent coordinate controls follow."></canvas></div>
+<div class="viewfoot"><span class="key entry">Surface entry</span><span class="key target">Target</span><span>Click tissue to place a target. Drag either marker.</span></div>
+<div class="coordinate-panel"><table aria-label="Surface entry and target in both coordinate frames"><thead><tr><th>AP / ML / DV</th><th>Surface entry</th><th>Target</th></tr></thead><tbody><tr><th>Qiu 2018 · mm from bregma</th><td id="qiu-entry">—</td><td id="qiu-target">—</td></tr><tr><th>Allen flat-skull · mm from bregma</th><td id="flat-entry">—</td><td id="flat-target">—</td></tr><tr><th>Allen original CCF · µm</th><td id="ccf-entry">—</td><td id="ccf-target">—</td></tr></tbody></table></div>
+<div class="plane"><label for="slice">AP plane <small>mm from bregma</small></label><div class="slider"><span>Posterior</span><input id="slice" type="range" min="-8.4" max="5.8" step=".01" value=".7"><span>Anterior</span></div><input id="ap" type="number" step=".01" min="-8.4" max="5.8" aria-label="AP plane in millimetres"></div>
+<div class="find"><label for="structure">Find an atlas structure</label><div class="line"><input id="structure" list="structures" placeholder="Name or acronym, e.g. LSr"><datalist id="structures"></datalist><button id="locate">Locate</button></div></div>
+</div>
+<div class="controls card"><h2>Trajectory</h2>
+<fieldset><legend>Injection hemisphere</legend><div class="seg" id="hemispheres"><button data-hemi="-1" aria-pressed="false">Left</button><button data-hemi="1" aria-pressed="true">Right</button></div></fieldset>
+<fieldset><legend>ML tilt <small>AP fixed at 0°</small></legend><div class="seg angles" id="angles"><button data-angle="-15" aria-pressed="false">−15°</button><button data-angle="-10" aria-pressed="false">−10°</button><button data-angle="-5" aria-pressed="false">−5°</button><button data-angle="0" aria-pressed="true">0°</button><button data-angle="5" aria-pressed="false">+5°</button><button data-angle="10" aria-pressed="false">+10°</button><button data-angle="15" aria-pressed="false">+15°</button></div><p class="tilt-key"><span>− Toward midline</span><span>+ Outward</span></p><p id="tilt-direction" class="hint"></p></fieldset>
+<fieldset><legend>Hold fixed when tilting</legend><div class="seg" id="modes"><button data-mode="target" aria-pressed="true">Target</button><button data-mode="entry" aria-pressed="false">Entry &amp; depth</button></div></fieldset>
+<div class="fieldpair"><label><span id="mlLabel">Target ML</span> (mm)<input id="ml" type="number" step=".01" min="-5.6" max="5.6"></label><label><span id="dvLabel">Target DV</span> (mm)<input id="dv" type="number" step=".01" min="-2" max="10"></label></div>
+<div class="readout"><h3>Craniotomy &amp; penetration</h3><dl><div><dt>Surface entry AP</dt><dd id="out-ap">—</dd></div><div><dt>Surface entry ML</dt><dd id="out-ml">—</dd></div><div class="major"><dt>Depth along needle</dt><dd id="out-travel">—</dd></div><div><dt>Vertical depth from surface</dt><dd id="out-vertical">—</dd></div></dl><p id="target-label"></p></div>
+<p class="hint" id="plan-note" role="status"></p>
+</div>
+<section class="card refs" id="references" aria-label="Allen references for the target">
+<div class="ref-heading"><h2>Allen references</h2><p id="ref-match" aria-live="polite"></p></div>
+<figure class="histology"><div class="seg phototabs"><button id="photo-tab" aria-pressed="true">Tracer fluorescence</button><button id="atlas-tab" aria-pressed="false">Atlas site</button></div><div id="ref-image"></div><figcaption id="img-caption"></figcaption><div id="photo-links" hidden><a id="full-image" target="_blank" rel="noopener">Full section</a> · <a id="download-image" download>Save snapshot</a></div></figure>
+<div class="match-nav"><button id="ref-back" aria-label="Previous reference">Previous</button><span id="ref-position"></span><button id="ref-forward" aria-label="Next reference">Next</button></div>
+<div class="refdetail">
+<div class="refhead"><h3 id="ref-title"></h3><span id="allen-link"></span></div><p id="ref-line"></p>
+<h4>Image-registered site</h4>
+<table aria-label="Coordinates of the image-registered site"><thead><tr><th>Frame</th><th>AP</th><th>ML</th><th>DV</th></tr></thead><tbody id="ref-xyz"></tbody></table>
+<p class="hint" id="ref-other-sites"></p><button id="use-ref" class="primary">Use registered site as target</button>
+<h4>Allen specimen record</h4><div class="tablebox"><table aria-label="Stereotaxic settings recorded by Allen"><thead><tr><th>Site</th><th>Landmark</th><th>AP</th><th>ML</th><th>Depth</th><th>Angle</th><th>Record</th></tr></thead><tbody id="settings"></tbody></table></div>
+<p class="hint" id="record-origin"></p><p class="ref-comparison" id="record-comparison" hidden></p>
+</div>
+
+<details class="refsearch"><summary>Browse catalogue</summary><p id="coverage"></p>
+<button id="follow-target">Match current target</button>
+
+<label for="structure-filter">Injection structure</label><select id="structure-filter"><option value="">All covered structures</option></select>
+<label for="refquery">Search experiments</label><input type="search" id="refquery" placeholder="Structure, mouse line or experiment ID">
+<label class="check"><input id="related" type="checkbox" checked> Include associated injection structures</label>
+<label for="results" id="matches">Matching experiments</label><select id="results" size="7"></select><div class="paginator"><button id="prev-page" aria-label="Previous experiments">Previous</button><span id="page-info"></span><button id="next-page" aria-label="Next experiments">Next</button></div>
+
+<a class="catalog-link" href="data/allen-injection-coordinates.csv" download>Download coordinates</a></details>
+</section></section>
+<section class="card notebook" id="saved"><div class="cardhead"><div><h2>Lab plans</h2><p>Save on this browser or export a copy for another computer.</p></div><div class="actions"><button id="import">Import JSON</button><input type="file" id="import-file" accept=".json,application/json" hidden><button id="json">Export JSON</button><button id="csv">Export CSV</button></div></div>
+<div class="saveform"><label>Plan name<input id="name" maxlength="120" placeholder="e.g. LSr, right hemisphere"></label><label>Lab notes<input id="notes" maxlength="1600" placeholder="Optional notes or histology observations"></label><div class="actions"><button id="save" class="primary">Save plan</button><button id="save-new" hidden>Save as new</button></div></div>
+<p id="save-status" role="status"></p><div id="saved-list"></div></section>
+</div>
+<details class="card guide" id="methods"><summary>Coordinate guide &amp; data sources</summary>
+<p>Positive ML tilt points the tip away from the midline on the selected injection hemisphere. Negative tilt points it medially. Selecting the other hemisphere mirrors the plan. Moving the fixed point across the midline changes the hemisphere automatically. At ML zero, the selected hemisphere defines outward. AP is positive anteriorly, ML is positive to the animal’s right, and DV is positive ventrally. Target DV is relative to bregma. Needle depth begins at the estimated dorsal brain surface. The brain surface serves as the craniotomy landmark and excludes skull thickness. Confirm atlas estimates against your lab’s landmarks and histology.</p>
+<p>The coronal plane and needle depth use the lab Neuropixels Planner’s Qiu 2018 in-vivo correction. Native Allen CCFv3 uses its original atlas origin with axes increasing posteriorly, rightward and ventrally in the displayed AP / ML / DV order. The Allen flat-skull readout uses the lab’s 5° pitch and DV ×0.9434 convention. The CCF origin for bregma is [5400, 440, 5700] µm in AP, DV, ML order. The transform applies a 5° pitch correction and scales AP by 1.031, ML by 0.952 and DV by 0.885. The planner samples the Allen 2017 CCFv3 annotation on a 50 µm grid. Numerical precision can exceed anatomical accuracy.</p>
+<p>The catalogue contains the complete Allen ApiConnectivity response retrieved December 4, 2026. Each experiment links its registered site in CCF to the original stereotaxic records under its specimen. Multiple sites or depths retain separate rows. Each experiment includes a green tracer-channel image of the section nearest its registered site. The green channel can show both local expression and labelled axons. Each image uses the experiment’s Allen display range and retains its original orientation. Only the selected image loads. The Atlas site tab marks the registered location.</p>
+<p><a href="https://brain-map.org/support/documentation/api-allen-brain-connectivity-atlas" target="_blank" rel="noopener">Allen connectivity atlas and API</a> · <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/" target="_blank" rel="noopener">CCFv3 annotation</a> · <a href="https://alleninstitute.github.io/AllenSDK/_static/examples/nb/image_download.html" target="_blank" rel="noopener">Allen section-image example</a> · <a href="https://brain-map.org/support/documentation/reference-data---mouse-connectivity" target="_blank" rel="noopener">Allen fluorescence channels</a> · <a href="https://virtualbrainlab.org/pinpoint/in_vivo_alignment.html" target="_blank" rel="noopener">Qiu alignment</a></p>
+</details></main><footer class="wrap">Zhang Laboratory · Virginia Commonwealth University</footer>
+<script src="data/atlas.js"></script><script src="data/catalog.js"></script><script src="geometry.js"></script><script src="planner.js"></script>
+</body></html>
