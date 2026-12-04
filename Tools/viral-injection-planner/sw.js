@@ -1,6 +1,6 @@
 /* Change this content revision together with the bundled atlas or app. */
 const prefix='zhang-injection-planner-';
-const cacheName=prefix+'46122a5b8cbe1277';
+const cacheName=prefix+'6bbcd283a292f946';
 const base=new URL('./',self.location.href);
 const shell=['index.html','planner.css','geometry.js','planner.js','data/atlas.js','data/catalog.js','data/tracer-green/178486243.webp'];
 const paths=new Set(shell.map(path=>new URL(path,base).href));

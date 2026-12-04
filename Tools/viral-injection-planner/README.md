@@ -1,5 +1,7 @@
 # Viral injection planner
 
+Developed by **Dr. Guang-Wei Zhang**, Zhang Laboratory, Virginia Commonwealth University.
+
 Open index.html in a current browser. The planner includes the atlas, reference coordinates and all 2,992 green tracer-channel snapshots. The website loads the selected snapshot automatically. On HTTPS the app caches its interface, atlas and viewed sections for return visits. For offline access to the entire image collection, extract the complete ZIP once and open index.html.
 
 ## Planning
