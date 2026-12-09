@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" role="img" aria-labelledby="title description">
+  <title id="title">Innate defense</title>
+  <desc id="description">An original illustrative thumbnail with a mouse and an abstract neural motif. This is not a figure from the publication and does not depict specific anatomical connections or experimental data.</desc>
+  <rect width="600" height="360" fill="#f4f7fb"/>
+  <circle cx="454" cy="146" r="109" fill="#e5eef5"/>
+  <g fill="none" stroke="#7596ad" stroke-width="5" stroke-linecap="round">
+    <path d="M444 149 C430 115 414 91 386 81"/>
+    <path d="M444 149 C469 127 493 116 523 119"/>
+    <path d="M444 149 C421 178 399 195 379 214"/>
+    <path d="M444 149 C469 172 485 198 503 219"/>
+    <path d="M444 149 C449 119 463 86 480 65"/>
+    <path d="M444 149 C441 186 445 212 453 239"/>
+  </g>
+  <g fill="#2c5282">
+    <circle cx="386" cy="81" r="12"/>
+    <circle cx="523" cy="119" r="12"/>
+    <circle cx="379" cy="214" r="12"/>
+    <circle cx="503" cy="219" r="12"/>
+    <circle cx="480" cy="65" r="12"/>
+    <circle cx="453" cy="239" r="12"/>
+  </g>
+  <circle cx="444" cy="149" r="23" fill="#c9a227"/>
+  <circle cx="444" cy="149" r="10" fill="#f4f7fb"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 186 C61 180 34 154 42 126 C48 109 65 100 77 105" fill="none" stroke="#6d8196" stroke-width="9"/>
+    <path d="M91 186 C88 143 117 115 162 113 C199 111 225 130 242 147 C257 134 277 134 291 143 L326 170 C335 177 329 186 316 188 L285 190 C267 211 235 224 185 224 C143 224 104 214 91 186Z" fill="#263e56"/>
+    <ellipse cx="255" cy="131" rx="23" ry="27" fill="#263e56"/>
+    <ellipse cx="255" cy="132" rx="12" ry="16" fill="#8fa7ba"/>
+    <circle cx="291" cy="160" r="5" fill="#f4f7fb"/>
+    <circle cx="327" cy="178" r="5" fill="#6d8196"/>
+    <path d="M151 213 L142 236 L168 236 M250 208 L266 231 L287 231" fill="none" stroke="#263e56" stroke-width="11"/>
+    <path d="M309 179 L341 165 M310 185 L344 190" stroke="#6d8196" stroke-width="3"/>
+  </g>
+  <rect y="274" width="600" height="86" fill="#1a365d"/>
+  <text x="300" y="333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="49" font-weight="600" fill="#fff">Innate defense</text>
+</svg>
