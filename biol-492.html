@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIOL 492 Undergraduate Research | Zhang Lab</title>
+  <meta name="description" content="BIOL 492 undergraduate research at the Zhang Lab: syllabus, registration steps, course expectations, and student enrollment.">
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--primary:#1a365d;--primary-light:#2c5282;--primary-dark:#0f2744;--accent:#c9a227;--text:#1a202c;--secondary:#4a5568;--muted:#718096;--light:#f7fafc;--border:#e2e8f0;--white:#fff;--serif:'Crimson Text',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
+    a{color:var(--primary-light);text-underline-offset:3px}
+    a:hover{color:var(--primary-dark)}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    .navbar{position:fixed;width:100%;top:0;z-index:1000;background:rgba(255,255,255,.98);border-bottom:1px solid var(--border)}
+    .navbar .container{max-width:1200px;display:flex;justify-content:space-between;align-items:center;padding:1rem 24px}
+    .nav-brand a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:inherit}
+    .nav-logo{font:700 1.4rem var(--serif);color:var(--primary)}
+    .nav-divider{width:1px;height:22px;background:#cbd5e0}
+    .nav-subtitle{font-size:.82rem;color:var(--muted)}
+    .nav-menu{display:flex;list-style:none;gap:1.4rem}
+    .nav-menu a{font-size:.88rem;font-weight:500;color:var(--secondary);text-decoration:none}
+    .nav-menu a:hover,.nav-menu a.active{color:var(--primary);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+    .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:10px;border:0;background:transparent}
+    .nav-toggle span{display:block;width:24px;height:2px;background:var(--primary)}
+    .hero{margin-top:66px;padding:38px 0 30px;background:var(--light);border-bottom:1px solid var(--border)}
+    .back-link{display:inline-block;font-size:.875rem;margin-bottom:20px}
+    .eyebrow{font-size:.875rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--primary-light)}
+    h1{font:700 clamp(2.1rem,4vw,2.9rem)/1.2 var(--serif);color:var(--primary-dark);margin:7px 0 12px}
+    .intro{max-width:760px;color:var(--secondary);font-size:1.05rem}
+    .intro + .intro{margin-top:8px;font-size:1rem}
+    .content-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;padding-top:32px;padding-bottom:55px;align-items:start}
+    .guide-section{border:1px solid var(--border);border-radius:12px;padding:25px 28px;margin-bottom:20px}
+    h2{font:700 1.65rem/1.25 var(--serif);color:var(--primary-dark);margin-bottom:12px}
+    .guide-section p + p{margin-top:12px}
+    .guide-section ol{padding-left:22px}
+    .guide-section li + li{margin-top:14px}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid var(--primary);border-radius:7px;background:var(--primary);color:var(--white);font-size:.9rem;font-weight:600;text-decoration:none;line-height:1.5}
+    .button:hover{background:var(--primary-dark);color:var(--white)}
+    .students{padding:24px;background:var(--light);border:1px solid var(--border);border-radius:12px}
+    .students h2{font-size:1.4rem}
+    .student-list{list-style:none}
+    .student-list li + li{margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
+    .student-list a{font-weight:600}
+    .student-list span{display:block;font-size:.875rem;color:var(--secondary)}
+    .source{font-size:.875rem;color:var(--secondary)}
+    .footer{background:var(--primary-dark);color:rgba(255,255,255,.8);padding:2rem 0}
+    .footer-content{display:flex;justify-content:space-between;align-items:center;gap:18px}
+    .footer-brand{font:600 1.2rem var(--serif);color:var(--white)}
+    .footer-text{font-size:.875rem}
+    .footer-links{display:flex;gap:20px}
+    .footer-links a{font-size:.875rem;color:rgba(255,255,255,.8)}
+    @media(max-width:1050px){.nav-menu{position:fixed;left:-100%;top:62px;flex-direction:column;background:var(--white);width:100%;text-align:center;padding:2rem 0;gap:1.3rem;border-bottom:1px solid var(--border)}.nav-menu.active{left:0}.nav-toggle{display:flex}.nav-subtitle,.nav-divider{display:none}}
+    @media(max-width:800px){.content-layout{grid-template-columns:1fr;gap:24px}.footer-content{flex-direction:column;text-align:center}}
+    @media(max-width:520px){.container{padding:0 18px}.hero{padding-top:25px}.guide-section{padding:20px}.actions{flex-direction:column}.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-brand"><a href="index.html"><span class="nav-logo">Zhang Lab</span><span class="nav-divider"></span><span class="nav-subtitle">Neuroscience at VCU</span></a></div>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html">Home</a></li><li><a href="publications.html">Publications</a></li><li><a href="team.html">Team</a></li><li><a href="tools.html">Tools</a></li><li><a href="resources.html" class="active">Resources</a></li><li><a href="funding.html">Funding</a></li><li><a href="teaching.html">Teaching</a></li><li><a href="news.html">News</a></li><li><a href="activities.html">Activities</a></li><li><a href="contact.html">Join Us</a></li>
+    </ul>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<header class="hero">
+  <div class="container">
+    <a class="back-link" href="resources.html">Back to Resources</a>
+    <p class="eyebrow">Undergraduate research at VCU</p>
+    <h1>BIOL 492: Undergraduate Research</h1>
+    <p class="intro">Earn 1–4 credits through faculty-mentored research. This guide summarizes the general BIOL 492 syllabus and connects Zhang Lab students with course information.</p>
+    <div class="actions">
+      <a class="button" href="https://docs.google.com/document/d/15edBI08vi_-OFDgpm7K-aDC5ADpFOkmb/edit" target="_blank" rel="noopener">Open BIOL 492 syllabus <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</header>
+<main class="container content-layout">
+  <div>
+    <section class="guide-section" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">Course overview</h2>
+      <p>Work with your mentor on literature review, research techniques, data collection, and analysis. Plan for <strong>3–4 hours of hands-on research each week per credit</strong>.</p>
+      <p>Prepare a <strong>research plan, final research report, and final reflection</strong>. Have your mentor review each deliverable before submitting it in Canvas. Consult the syllabus and Canvas for your semester’s deadlines.</p>
+    </section>
+    <section class="guide-section" aria-labelledby="registration-heading">
+      <h2 id="registration-heading">Get started</h2>
+      <ol>
+        <li><strong>Confirm eligibility.</strong> BIOZ 151 and BIOZ 152 each require a minimum grade of C. You also need a faculty mentor and permission from the Biology department.</li>
+        <li><strong>Arrange registration.</strong> Secure a mentor and complete the Research Courses Registration Request Form linked in the syllabus. Your mentor emails <a href="mailto:segolding@vcu.edu">Dr. Sarah Golding, course instructor</a>. An override follows department approval and mentor confirmation.</li>
+        <li><strong>Complete research ethics training.</strong> Meet the Responsible Conduct of Research requirement through BIOL 392 or provide proof of completing the general CITI RCR training.</li>
+      </ol>
+    </section>
+    <p class="source">Source: <a href="https://docs.google.com/document/d/15edBI08vi_-OFDgpm7K-aDC5ADpFOkmb/edit" target="_blank" rel="noopener">BIOL 492 Undergraduate Research — General Syllabus</a>.</p>
+  </div>
+  <aside class="students" aria-labelledby="students-heading">
+    <h2 id="students-heading">Zhang Lab students</h2>
+    <ul class="student-list">
+      <li><a href="team.html#catherine-nguyen">Catherine Nguyen</a><span>Spring 2027 · Incoming</span></li>
+      <li><a href="team.html#jaden-harris">Jaden Harris</a><span>Spring 2026 · Past enrollment</span></li>
+    </ul>
+  </aside>
+</main>
+<footer class="footer">
+  <div class="container footer-content"><div class="footer-brand">Zhang Lab</div><p class="footer-text">Guang-Wei Zhang Laboratory · Virginia Commonwealth University</p><div class="footer-links"><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div></div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const menu = document.querySelector('.nav-menu');
+  toggle.addEventListener('click', () => {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    menu.classList.toggle('active', !expanded);
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('active');
+  }));
+</script>
+</body>
+</html>
