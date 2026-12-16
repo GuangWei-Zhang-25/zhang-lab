@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { normalizeAnnotatorName, validatePortalUrl, createGradingSession, buildPortalUrl } from './session.mjs';
 
 test('keeps real names and normalizes surrounding/repeated spaces', () => {
-  assert.equal(normalizeAnnotatorName('  Siara   Shah  '), 'Siara Shah');
+  assert.equal(normalizeAnnotatorName('  Reviewer   One  '), 'Reviewer One');
   assert.equal(normalizeAnnotatorName('Zoë O’Neil-张'), 'Zoë O’Neil-张');
 });
 
@@ -15,23 +15,23 @@ test('requires a valid name for each session', () => {
 });
 
 test('new sessions preserve each annotator and have independent identifiers', () => {
-  const first = createGradingSession('Siara Shah', { randomUUID });
-  const second = createGradingSession('Another Reviewer', { randomUUID });
-  const third = createGradingSession('Siara Shah', { randomUUID });
-  assert.equal(first.annotator, 'Siara Shah');
-  assert.equal(second.annotator, 'Another Reviewer');
+  const first = createGradingSession('Reviewer One', { randomUUID });
+  const second = createGradingSession('Reviewer Two', { randomUUID });
+  const third = createGradingSession('Reviewer One', { randomUUID });
+  assert.equal(first.annotator, 'Reviewer One');
+  assert.equal(second.annotator, 'Reviewer Two');
   assert.equal(first.project, 'animal-kingdom');
   assert.equal(new Set([first.session_id, second.session_id, third.session_id]).size, 3);
   assert.ok(Number.isFinite(Date.parse(first.session_started_at)));
 });
 
 test('handoff encodes attribution without injecting or losing query parameters', () => {
-  const session = createGradingSession('Siara & Shah', {
+  const session = createGradingSession('Reviewer & One', {
     now: new Date('2026-12-16T16:00:00Z'), randomUUID: () => 'test-session',
   });
   const url = new URL(buildPortalUrl('https://example.test/grade?view=video&annotator=Old#review', session));
   assert.equal(url.searchParams.get('view'), 'video');
-  assert.deepEqual(url.searchParams.getAll('annotator'), ['Siara & Shah']);
+  assert.deepEqual(url.searchParams.getAll('annotator'), ['Reviewer & One']);
   assert.equal(url.searchParams.get('project'), 'animal-kingdom');
   assert.equal(url.searchParams.get('session_id'), 'test-session');
   assert.equal(url.searchParams.get('session_started_at'), '2026-12-16T16:00:00.000Z');

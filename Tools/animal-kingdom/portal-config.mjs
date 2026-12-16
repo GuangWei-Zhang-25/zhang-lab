@@ -4,5 +4,4 @@
 export const portalConfig = Object.freeze({
   portalUrl: 'http://172.31.149.142:8888/',
   supportsSessionHandoff: false,
-  defaultAnnotator: 'Siara Shah',
 });

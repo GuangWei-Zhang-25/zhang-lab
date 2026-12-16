@@ -9,8 +9,8 @@ const comingSoon = 'Grading portal coming soon. The launch link will be added he
 const readyMessage = 'Available on the VCU network. Open the Picture rating study and sign in with your own study account.';
 let connected = false;
 
-// A previous session never signs someone in or skips name confirmation.
-nameInput.value = portalConfig.defaultAnnotator;
+// Every visitor enters their own name; never prefill a contributor's identity.
+nameInput.value = '';
 try {
   validatePortalUrl(portalConfig.portalUrl);
   connected = true;
@@ -25,7 +25,7 @@ nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
 window.addEventListener('pageshow', event => {
   startButton.disabled = !connected;
   if (event.persisted) {
-    nameInput.value = portalConfig.defaultAnnotator;
+    nameInput.value = '';
     nameInput.setCustomValidity('');
     status.textContent = connected ? readyMessage : comingSoon;
   }

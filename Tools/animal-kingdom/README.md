@@ -1,6 +1,6 @@
 # Animal Kingdom portal handoff
 
-The public tool page is `/tool-animal-kingdom.html`. It requests an annotator name for every visit, with **Siara Shah** as the editable default. This website does not collect passwords or automatically reuse a previous identity.
+The public tool page is `/tool-animal-kingdom.html`. **Guang-Wei Zhang** is the developer and **Siara Shah** is a contributor. Every visitor must enter their own annotator name; the field starts empty and clears when returning to the page. This website does not collect passwords or automatically reuse a previous identity.
 
 ## Current status
 

@@ -50,6 +50,7 @@
     .tool-name { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 700; margin-bottom: .45rem; line-height: 1.15; }
     .tool-tagline { font-size: 1.15rem; font-weight: 500; color: rgba(255,255,255,.95); margin-bottom: .7rem; }
     .tool-intro { font-size: .95rem; color: rgba(255,255,255,.8); max-width: 620px; }
+    .tool-credits { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1.15rem; font-size: .85rem; color: rgba(255,255,255,.95); }
     .tool-body { padding: 2.25rem 2.5rem 2.5rem; }
     h2 { font-family: var(--font-serif); font-size: 1.65rem; color: var(--primary-dark); line-height: 1.25; margin-bottom: .6rem; }
     .section-intro { color: var(--text-secondary); font-size: .95rem; margin-bottom: 1.25rem; }
@@ -128,19 +129,20 @@
         <h1 class="tool-name">Animal Kingdom</h1>
         <p class="tool-tagline">Animal annotation &amp; grading</p>
         <p class="tool-intro">A starting point for the Zhang Lab’s animal annotation and grading sessions.</p>
+        <p class="tool-credits"><span><strong>Developer:</strong> Guang-Wei Zhang</span><span><strong>Contributor:</strong> Siara Shah</span></p>
       </header>
       <div class="tool-body">
         <section id="grading-portal" aria-labelledby="portal-heading">
           <h2 id="portal-heading">Open the annotation portal</h2>
           <p class="section-intro">Confirm your name for this visit, then open the lab’s annotation portal on the VCU network.</p>
           <div class="portal-panel">
-            <form id="annotator-form">
+            <form id="annotator-form" autocomplete="off">
               <label class="annotator-label" for="annotator-name">Annotator name</label>
               <div class="session-fields">
-                <input class="annotator-input" id="annotator-name" name="annotator" type="text" required maxlength="100" autocomplete="name" value="Siara Shah" aria-describedby="annotator-help portal-status">
+                <input class="annotator-input" id="annotator-name" name="annotator" type="text" required maxlength="100" autocomplete="off" placeholder="Enter your full name" aria-describedby="annotator-help portal-status">
                 <button class="btn-launch" id="start-grading" type="submit" disabled>Open annotation portal</button>
               </div>
-              <p class="field-help" id="annotator-help">Enter your own name for each session. Siara Shah is prefilled; change it if needed.</p>
+              <p class="field-help" id="annotator-help">Enter your own name for each session.</p>
               <p class="field-help">This name is saved only for this website visit. The Picture rating study currently requires a separate name and password. Sign in with your own account when grading.</p>
             </form>
             <p class="portal-status" id="portal-status" role="status" aria-live="polite">Available on the VCU network. Open the Picture rating study and sign in with your own study account.</p>
@@ -151,7 +153,7 @@
         <section class="workflow" aria-labelledby="workflow-heading">
           <h2 id="workflow-heading">Your session workflow</h2>
           <ol class="pipeline">
-            <li class="pipeline-step"><span class="step-number" aria-hidden="true">1</span><h3>Enter your name</h3><p>Check the prefilled name before every session and change it to your own.</p></li>
+            <li class="pipeline-step"><span class="step-number" aria-hidden="true">1</span><h3>Enter your name</h3><p>Type your own name before opening the portal for each session.</p></li>
             <li class="pipeline-step"><span class="step-number" aria-hidden="true">2</span><h3>Choose the study</h3><p>Connect to the VCU network, open the portal, and select Picture rating study.</p></li>
             <li class="pipeline-step"><span class="step-number" aria-hidden="true">3</span><h3>Sign in and grade</h3><p>Use your own study account, then follow the instructions to rate the assigned pictures.</p></li>
           </ol>

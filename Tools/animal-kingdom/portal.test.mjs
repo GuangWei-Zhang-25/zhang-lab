@@ -37,7 +37,7 @@ test('opens the configured hub without unsupported identity parameters and confi
     await import('./portal.mjs');
     assert.equal(portalConfig.portalUrl, 'http://172.31.149.142:8888/');
     assert.equal(portalConfig.supportsSessionHandoff, false);
-    assert.equal(input.value, 'Siara Shah');
+    assert.equal(input.value, '');
     assert.equal(button.disabled, false);
     assert.match(status.textContent, /VCU network/);
     assert.match(status.textContent, /own study account/);
@@ -53,11 +53,11 @@ test('opens the configured hub without unsupported identity parameters and confi
     assert.equal(destinations.length, 0);
     assert.equal(records.length, 0);
 
-    input.value = '  Siara   Shah  ';
+    input.value = '  Reviewer   One  ';
     handlers.get('name:input')();
     assert.equal(input.validity, '');
     submit();
-    assert.equal(records[0].annotator, 'Siara Shah');
+    assert.equal(records[0].annotator, 'Reviewer One');
     assert.equal(records[0].project, 'animal-kingdom');
     assert.equal(button.disabled, true);
     assert.deepEqual(destinations, ['http://172.31.149.142:8888/']);
@@ -65,17 +65,25 @@ test('opens the configured hub without unsupported identity parameters and confi
     input.value = 'Previous Reviewer';
     input.validity = 'Stale error';
     windowHandlers.get('pageshow')({ persisted: true });
-    assert.equal(input.value, 'Siara Shah');
+    assert.equal(input.value, '');
     assert.equal(input.validity, '');
     assert.equal(button.disabled, false);
     assert.match(status.textContent, /own study account/);
-    input.value = 'Another Reviewer';
     submit();
-    assert.equal(records[1].annotator, 'Another Reviewer');
+    assert.match(input.validity, /Enter your name/);
+    assert.equal(destinations.length, 1);
+    assert.equal(records.length, 1);
+    input.value = 'Reviewer Two';
+    handlers.get('name:input')();
+    submit();
+    assert.equal(records[1].annotator, 'Reviewer Two');
     assert.notEqual(records[0].session_id, records[1].session_id);
     assert.deepEqual(destinations, [portalConfig.portalUrl, portalConfig.portalUrl]);
 
     windowHandlers.get('pageshow')({ persisted: true });
+    assert.equal(input.value, '');
+    input.value = 'Reviewer One';
+    handlers.get('name:input')();
     storageBlocked = true;
     submit();
     assert.match(status.textContent, /could not save this session/);
