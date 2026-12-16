@@ -1,7 +1,8 @@
-// Add the dedicated Animal Kingdom grading URL when it is available.
-// Keep this empty until the receiving portal supports the session fields
-// documented in README.md. Never point this at the MouseWorld dataset.
+// VCU-network annotation hub supplied by the lab.
+// The hub currently uses separate study accounts and does not forward session
+// fields. Enable handoff only after the receiving study supports README.md.
 export const portalConfig = Object.freeze({
-  portalUrl: '',
+  portalUrl: 'http://172.31.149.142:8888/',
+  supportsSessionHandoff: false,
   defaultAnnotator: 'Siara Shah',
 });

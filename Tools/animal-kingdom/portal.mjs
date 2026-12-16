@@ -6,6 +6,7 @@ const nameInput = document.getElementById('annotator-name');
 const startButton = document.getElementById('start-grading');
 const status = document.getElementById('portal-status');
 const comingSoon = 'Grading portal coming soon. The launch link will be added here when it is ready.';
+const readyMessage = 'Available on the VCU network. Open the Picture rating study and sign in with your own study account.';
 let connected = false;
 
 // A previous session never signs someone in or skips name confirmation.
@@ -14,7 +15,7 @@ try {
   validatePortalUrl(portalConfig.portalUrl);
   connected = true;
   startButton.disabled = false;
-  status.textContent = 'Confirm your name to start a new grading session.';
+  status.textContent = readyMessage;
 } catch {
   startButton.disabled = true;
   status.textContent = comingSoon;
@@ -26,7 +27,7 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) {
     nameInput.value = portalConfig.defaultAnnotator;
     nameInput.setCustomValidity('');
-    status.textContent = connected ? 'Confirm your name to start a new grading session.' : comingSoon;
+    status.textContent = connected ? readyMessage : comingSoon;
   }
 });
 
@@ -45,16 +46,19 @@ form.addEventListener('submit', event => {
     nameInput.reportValidity();
     return;
   }
-  const destination = buildPortalUrl(portalConfig.portalUrl, session);
+  // The current hub drops query parameters, so do not imply that its study
+  // receives this name. Keep the local visit record until handoff is supported.
+  const destination = portalConfig.supportsSessionHandoff
+    ? buildPortalUrl(portalConfig.portalUrl, session)
+    : validatePortalUrl(portalConfig.portalUrl).href;
   try {
-    // Retain the handoff record for this tab; grading records belong to the
-    // receiving portal and must include these same session fields.
+    // This tab's visit record is not a saved grade or a study login.
     sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
   } catch {
     status.textContent = 'Your browser could not save this session. Allow site storage, then try again.';
     return;
   }
   startButton.disabled = true;
-  status.textContent = `Opening a grading session for ${session.annotator}…`;
+  status.textContent = `Opening the annotation portal for ${session.annotator}…`;
   window.location.assign(destination);
 });

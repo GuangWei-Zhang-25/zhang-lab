@@ -131,18 +131,20 @@
       </header>
       <div class="tool-body">
         <section id="grading-portal" aria-labelledby="portal-heading">
-          <h2 id="portal-heading">Start a grading session</h2>
-          <p class="section-intro">Enter your name so your session is associated with the right annotator.</p>
+          <h2 id="portal-heading">Open the annotation portal</h2>
+          <p class="section-intro">Confirm your name for this visit, then open the lab’s annotation portal on the VCU network.</p>
           <div class="portal-panel">
             <form id="annotator-form">
               <label class="annotator-label" for="annotator-name">Annotator name</label>
               <div class="session-fields">
                 <input class="annotator-input" id="annotator-name" name="annotator" type="text" required maxlength="100" autocomplete="name" value="Siara Shah" aria-describedby="annotator-help portal-status">
-                <button class="btn-launch" id="start-grading" type="submit" disabled>Start grading session</button>
+                <button class="btn-launch" id="start-grading" type="submit" disabled>Open annotation portal</button>
               </div>
               <p class="field-help" id="annotator-help">Enter your own name for each session. Siara Shah is prefilled; change it if needed.</p>
+              <p class="field-help">This name is saved only for this website visit. The Picture rating study currently requires a separate name and password. Sign in with your own account when grading.</p>
             </form>
-            <p class="portal-status" id="portal-status" role="status" aria-live="polite">Grading portal coming soon. The launch link will be added here when it is ready.</p>
+            <p class="portal-status" id="portal-status" role="status" aria-live="polite">Available on the VCU network. Open the Picture rating study and sign in with your own study account.</p>
+            <noscript><p class="field-help">Enable JavaScript to confirm your name and open the portal.</p></noscript>
           </div>
         </section>
 
@@ -150,8 +152,8 @@
           <h2 id="workflow-heading">Your session workflow</h2>
           <ol class="pipeline">
             <li class="pipeline-step"><span class="step-number" aria-hidden="true">1</span><h3>Enter your name</h3><p>Check the prefilled name before every session and change it to your own.</p></li>
-            <li class="pipeline-step"><span class="step-number" aria-hidden="true">2</span><h3>Open the portal</h3><p>Once the grading portal is available, launch it using the button above.</p></li>
-            <li class="pipeline-step"><span class="step-number" aria-hidden="true">3</span><h3>Review and grade</h3><p>Follow the instructions in the portal to review and grade the assigned material.</p></li>
+            <li class="pipeline-step"><span class="step-number" aria-hidden="true">2</span><h3>Choose the study</h3><p>Connect to the VCU network, open the portal, and select Picture rating study.</p></li>
+            <li class="pipeline-step"><span class="step-number" aria-hidden="true">3</span><h3>Sign in and grade</h3><p>Use your own study account, then follow the instructions to rate the assigned pictures.</p></li>
           </ol>
         </section>
       </div>
