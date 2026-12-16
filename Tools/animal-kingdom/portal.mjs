@@ -1,4 +1,4 @@
-import { portalConfig } from './portal-config.mjs';
+import { portalConfig } from './portal-config.mjs?v=20261216-credits';
 import { SESSION_STORAGE_KEY, normalizeAnnotatorName, validatePortalUrl, createGradingSession, buildPortalUrl } from './session.mjs';
 
 const form = document.getElementById('annotator-form');
